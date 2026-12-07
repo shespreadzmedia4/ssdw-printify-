@@ -1,0 +1,21 @@
+# Render Blueprint for the SSDW Printify MCP bridge.
+# Deploy: push this folder to a GitHub repo, then in the Render Dashboard:
+#   New + -> Blueprint -> connect the repo.
+# The Printify token is NEVER in this file. Render asks for it as a secret
+# (PRINTIFY_API_TOKEN, sync: false) — set it in the Render dashboard only.
+# If Render says the name "ssdw-printify" is taken, pick a nearby name and
+# change MCP_ALLOWED_HOSTS below to match the real URL.
+services:
+  - type: web
+    name: ssdw-printify
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python printify_mcp_server.py
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.0"
+      - key: MCP_ALLOWED_HOSTS
+        value: ssdw-printify.onrender.com,ssdw-printify.onrender.com:*,127.0.0.1:*,localhost:*,[::1]:*
+      - key: PRINTIFY_API_TOKEN
+        sync: false
